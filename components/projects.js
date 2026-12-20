@@ -1,14 +1,7 @@
+import { Heading } from "@/components/motion";
 import { FiArrowUpRight, FiPlus } from "react-icons/fi";
 
 const projects = [
-  {
-    title: "ByRaph",
-    detail:
-      "I built separate views for consignors and staff using role-based access in Firebase. From one dashboard, staff can track items in real time, process payments, review sales analytics, and export records.",
-    tags: ["Next.js", "Firebase", "Tailwind CSS"],
-    link: "https://byraph.vercel.app",
-    action: "Visit ByRaph",
-  },
   {
     title: "Urban Heat Islands",
     detail:
@@ -49,9 +42,7 @@ export default function Projects() {
   return (
     <section className="section wrap split" id="projects" aria-labelledby="projects-title">
       <div className="section-intro">
-        <h2 id="projects-title">
-          Projects<span>.</span>
-        </h2>
+        <Heading id="projects-title">Projects</Heading>
         <a
           className="text-link"
           href="https://github.com/db627"
@@ -71,7 +62,13 @@ export default function Projects() {
             </summary>
             <div className="project-description">
               <p>{project.detail}</p>
-              <div className="technologies">{project.tags.join("  /  ")}</div>
+              <div className="technologies">
+                {project.tags.map((tag, i) => (
+                  <span key={tag} style={{ "--i": i }}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
               {project.link && (
                 <a
                   className="text-link"

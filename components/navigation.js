@@ -1,3 +1,4 @@
+import { Letters } from "./motion";
 import { useEffect, useState } from "react";
 
 import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
@@ -72,11 +73,12 @@ export default function Navigation({ home = false }) {
           {sections.map(([id, label]) => (
             <a
               key={id}
+              aria-label={label}
               href={base + "#" + id}
               onClick={() => setOpen(false)}
               aria-current={active === id ? "location" : undefined}
             >
-              {label}
+              <Letters>{label}</Letters>
             </a>
           ))}
         </nav>

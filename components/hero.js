@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import Ribbon from "./ribbon";
+import { Letters } from "./motion";
 import { FiArrowDown, FiArrowUpRight, FiMail } from "react-icons/fi";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 
@@ -105,28 +105,68 @@ function Sound() {
   );
 }
 
+function Name() {
+  const name = useRef(null);
+  useEffect(() => {
+    const heading = name.current;
+    const letters = Array.from(heading.querySelectorAll(".letters > span"));
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let frame;
+    function wave(event) {
+      if (reduced.matches) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        // Measure the untransformed slots first, so the type never chases its own motion.
+        const radius = heading.offsetWidth * 0.145;
+        const weights = letters.map((letter) => {
+          const row = letter.parentElement.getBoundingClientRect();
+          const dx = row.left + letter.offsetLeft + letter.offsetWidth / 2 - event.clientX;
+          const dy = row.top + row.height / 2 - event.clientY;
+          return Math.max(0, 1 - Math.hypot(dx, dy) / radius);
+        });
+        letters.forEach((letter, i) => letter.style.setProperty("--wave", weights[i].toFixed(3)));
+      });
+    }
+    function reset() {
+      cancelAnimationFrame(frame);
+      letters.forEach((letter) => letter.style.removeProperty("--wave"));
+    }
+    heading.addEventListener("pointermove", wave);
+    heading.addEventListener("pointerdown", wave);
+    heading.addEventListener("pointerleave", reset);
+    heading.addEventListener("pointercancel", reset);
+    return () => {
+      reset();
+      heading.removeEventListener("pointermove", wave);
+      heading.removeEventListener("pointerdown", wave);
+      heading.removeEventListener("pointerleave", reset);
+      heading.removeEventListener("pointercancel", reset);
+    };
+  }, []);
+  return (
+    <h1 ref={name} id="name" aria-label="Dennis Boguslavskiy">
+      <span className="name-line">
+        <Letters>Dennis</Letters>
+      </span>
+      <span className="name-line">
+        <Letters>Boguslavskiy.</Letters>
+      </span>
+    </h1>
+  );
+}
+
 export default function Hero() {
   return (
     <section id="hero" className="wrap" aria-labelledby="name">
       <div className="opening">
-        <div className="intro">
-          <Clock />
-          <h1 id="name" aria-label="Dennis Boguslavskiy">
-            <span className="name-line">
-              <span>Dennis</span>
-            </span>
-            <span className="name-line">
-              <span>
-                Boguslavskiy<b>.</b>
-              </span>
-            </span>
-          </h1>
+        <Clock />
+        <Name />
+        <div className="byline">
           <p className="role">
             Senior Software Analyst at <a href="#experience">DTCC</a>
           </p>
           <Socials showResume />
         </div>
-        <Ribbon />
       </div>
       <div className="hero-base">
         <a className="scroll" href="#experience">

@@ -1,3 +1,4 @@
+import { Heading, Skills } from "@/components/motion";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Head from "next/head";
@@ -12,9 +13,7 @@ function About() {
   return (
     <section className="section wrap split" id="about">
       <div className="section-intro">
-        <h2>
-          About me<span>.</span>
-        </h2>
+        <Heading>About me</Heading>
       </div>
       <div className="bio">
         <p>
@@ -22,9 +21,15 @@ function About() {
           New Jersey.
         </p>
         <p>
-          I studied Computing and Business at NJIT. I like getting to know the people who use my
-          software, whether they’re checking a purchase order on a warehouse floor or looking up
-          records in a medical lab.
+          I studied Computing and Business at{" "}
+          <span className="school">
+            NJIT
+            <svg aria-hidden="true" viewBox="0 0 80 12" preserveAspectRatio="none">
+              <path d="M2 9 Q36 0 78 5" />
+            </svg>
+          </span>
+          . I like getting to know the people who use my software, whether they’re checking a
+          purchase order on a warehouse floor or looking up records in a medical lab.
         </p>
         <p>
           For the EY Data Science Challenge, a teammate and I used Python to explore how heat varies
@@ -49,9 +54,7 @@ function Contact() {
   return (
     <footer id="contact">
       <div className="wrap">
-        <h2>
-          Get in touch<span>.</span>
-        </h2>
+        <Heading>Get in touch</Heading>
         <div className="email">
           <a href={"mailto:" + email}>
             {email} <FiArrowUpRight />
@@ -104,6 +107,7 @@ export default function Home() {
       <main>
         <Hero />
         <Experience />
+        <Skills />
         <Projects />
         <About />
       </main>

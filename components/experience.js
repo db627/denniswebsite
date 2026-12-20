@@ -1,3 +1,4 @@
+import { Heading } from "@/components/motion";
 import { FiArrowUpRight } from "react-icons/fi";
 import { resume } from "./hero";
 
@@ -63,9 +64,7 @@ export default function Experience() {
   return (
     <section className="section wrap split" id="experience">
       <div className="section-intro">
-        <h2>
-          Experience<span>.</span>
-        </h2>
+        <Heading>Experience</Heading>
         <a className="text-link" href={resume} target="_blank" rel="noopener noreferrer">
           View résumé <FiArrowUpRight />
         </a>
