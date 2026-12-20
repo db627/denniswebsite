@@ -1,0 +1,105 @@
+.cat {
+  position: absolute;
+  pointer-events: auto;
+  left: 33.73%;
+  top: 65.4%;
+  width: 9.33%;
+  height: 14.35%;
+  z-index: 1;
+}
+.cat svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.tail {
+  transform-origin: 45% 84%;
+  animation: sway 3.4s steps(10) infinite alternate;
+}
+@keyframes sway {
+  0%,
+  8% {
+    transform: rotate(14deg);
+  }
+  75%,
+  100% {
+    transform: rotate(-9deg);
+  }
+}
+.ear {
+  transform-origin: 50% 23%;
+  animation: twitch 8s steps(3) infinite;
+}
+@keyframes twitch {
+  0%,
+  35%,
+  39%,
+  42%,
+  46%,
+  100% {
+    transform: rotate(0);
+  }
+  37%,
+  44% {
+    transform: rotate(-27deg);
+  }
+}
+.eyes {
+  transform-origin: 65% 33%;
+  animation: blink 6s steps(2) infinite;
+}
+@keyframes blink {
+  0%,
+  42%,
+  46%,
+  49%,
+  53%,
+  100% {
+    transform: scaleY(1);
+  }
+  44%,
+  51% {
+    transform: scaleY(0.16);
+  }
+}
+.head {
+  transform-origin: 66% 47%;
+  transition: transform 0.27s steps(4);
+}
+.cat:is(:hover, :focus-visible) .head {
+  transform: rotate(-8deg) translateY(-2px);
+}
+.cat:is(:hover, :focus-visible) .eyes {
+  animation: none;
+  transform: scaleY(0.2);
+}
+.heart {
+  animation: love 1.4s steps(15) forwards;
+}
+@keyframes love {
+  0% {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-5px);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-11px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cat * {
+    animation: none;
+    transition: none;
+  }
+  .heart {
+    transform: translateY(-4px);
+  }
+}

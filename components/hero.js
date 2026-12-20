@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import Scene from "./scene";
 import { FiArrowDown, FiDownload, FiMail, FiMapPin } from "react-icons/fi";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 
@@ -102,15 +102,7 @@ function Sound() {
 export default function Hero() {
   return (
     <section id="hero" aria-labelledby="name">
-      <div className="scene" aria-hidden="true">
-        <Image src="/skyline.webp" fill unoptimized priority alt="" />
-        <div className="starlight">
-          <i />
-          <i />
-          <i />
-          <i />
-        </div>
-      </div>
+      <Scene />
       <div className="wrap hero-inner">
         <div className="intro">
           <div className="greeting">
@@ -133,7 +125,7 @@ export default function Hero() {
             <a className="button primary" href="#projects">
               View projects <FiArrowDown />
             </a>
-            <a className="button" href={resume} download>
+            <a className="download" href={resume} download>
               Resume <FiDownload />
             </a>
           </div>

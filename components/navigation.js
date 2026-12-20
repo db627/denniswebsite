@@ -10,6 +10,7 @@ const sections = [
 ];
 
 export default function Navigation({ home = false }) {
+  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(home ? "hero" : "");
   const base = home ? "" : "/";
@@ -21,6 +22,7 @@ export default function Navigation({ home = false }) {
       document.getElementById("contact"),
     ];
     function onScroll() {
+      setScrolled(window.scrollY > 24);
       const current = targets.findLast(
         (el) => el.getBoundingClientRect().top <= innerHeight * 0.35,
       );
@@ -38,7 +40,7 @@ export default function Navigation({ home = false }) {
 
   return (
     <header
-      className="site-header"
+      className={home && !scrolled && !open ? "site-header clear" : "site-header"}
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) {
           setOpen(false);
