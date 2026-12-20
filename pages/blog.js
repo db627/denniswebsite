@@ -1,19 +1,23 @@
-// frontend/pages/index.tsx
+import Link from "next/link";
+import Head from "next/head";
+import Navigation from "@/components/navigation";
 
-import Navigation from "@/components/navigation/navigation2"
-export default function Blog(){
+export default function Blog() {
   return (
-    <div className="">
-      
-      <body className="bg-gradient-to-br from-color1 via-color2 to-color3 " style={{height: "100vh"}}>
-        <Navigation />
-        <div className="text-center">
-          <h1 className="text-white m-5 text-5xl">Blog</h1>
-          <p className="text-white m-5">Coming Soon</p>
-        </div>
-      </body>
-    </div>
+    <>
+      <Head>
+        <title>Blog — Dennis Boguslavskiy</title>
+      </Head>
+      <Navigation />
+      <main className="wrap section standalone">
+        <h1>
+          Blog<span>.</span>
+        </h1>
+        <p>Posts coming soon.</p>
+        <Link className="button primary" href="/#projects">
+          View projects
+        </Link>
+      </main>
+    </>
   );
 }
-
-// bg-gradient-to-br from-color1 via-color2 to-color3 

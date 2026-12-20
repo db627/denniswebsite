@@ -1,45 +1,26 @@
 {
   "name": "denniswebsite",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint pages components"
   },
   "dependencies": {
-    "@portabletext/react": "^3.0.2",
-    "@react-three/drei": "^9.115.0",
-    "@react-three/fiber": "^8.17.10",
-    "@sanity/client": "^6.1.3",
-    "@sanity/image-url": "^1.0.2",
-    "@sanity/vision": "^3.11.5",
-    "@tsparticles/engine": "^3.5.0",
-    "@tsparticles/react": "^3.0.0",
-    "@vercel/analytics": "^1.2.2",
-    "@vercel/speed-insights": "^1.0.10",
-    "autoprefixer": "10.4.14",
-    "firebase": "^9.22.1",
-    "framer-motion": "^10.12.16",
-    "groq": "^3.12.0",
-    "next": "13.4.4",
-    "nextjs": "^0.0.3",
-    "particles-bg": "^2.5.5",
-    "postcss": "8.4.24",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "react-firebase-hooks": "^5.1.1",
-    "react-icons": "^5.3.0",
-    "react-intersection-observer": "^9.4.4",
-    "react-scroll": "^1.9.0",
-    "react-simple-typewriter": "^5.0.1",
-    "tailwindcss": "3.3.2",
-    "three": "^0.170.0",
-    "tsparticles": "^3.5.0",
-    "typewriter-effect": "^2.20.1"
+    "@fontsource-variable/geist": "^5.2.0",
+    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "next": "^16.2.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-icons": "^5.5.0"
   },
   "devDependencies": {
-    "daisyui": "^3.0.2"
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^16.2.0"
   }
 }
