@@ -1,0 +1,29 @@
+.film {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color:#110f0e;
+}
+.film::before {
+  content:"";
+  position:absolute;
+  inset:-6%;
+  /* Pre-rendered CSS gradients to keep the light moving on a single layer. */
+  background: url("/exposure.webp") center / 100% 100%;
+  transform-origin: 95% 55%;
+  will-change: transform;
+  translate: var(--shift, 0) 0;
+  transition: translate 1.3s cubic-bezier(.18,.74,.27,1);
+  animation: drift 13s ease-in-out infinite alternate;
+}
+.film::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background: url("/grain.png") repeat;
+  opacity: .055;
+}
+@keyframes drift {to{transform:translate(1%,-1%) scale(1.08) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){.film::before{animation:none}}
+@media(max-aspect-ratio: 4/5){.film::before{inset:4% -8% -2% -67%;mask-image:linear-gradient(to bottom, transparent,black 24%,#000a 49%,#000b 56%,black 67%,black 88%,transparent 100%)}}

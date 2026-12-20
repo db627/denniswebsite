@@ -1,4 +1,4 @@
-import { Letters } from "./motion";
+import { Letters, Sun } from "./motion";
 import { useEffect, useState } from "react";
 
 import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
@@ -21,8 +21,15 @@ export default function Navigation({ home = false }) {
       ...sections.map(([id]) => document.getElementById(id)),
       document.getElementById("contact"),
     ];
+    const byline = document.querySelector(".byline");
+    const header = document.querySelector(".site-header");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     function onScroll() {
-      setScrolled(window.scrollY > 24);
+      setScrolled(
+        reduced.matches
+          ? window.scrollY > 20
+          : byline.getBoundingClientRect().top <= header.offsetHeight + 32,
+      );
       const current = targets.findLast(
         (el) => el.getBoundingClientRect().top <= innerHeight * 0.35,
       );
@@ -32,9 +39,11 @@ export default function Navigation({ home = false }) {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("hashchange", onScroll);
+    window.addEventListener("resize", onScroll);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("hashchange", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, [home]);
 
@@ -58,7 +67,11 @@ export default function Navigation({ home = false }) {
           aria-label="Dennis Boguslavskiy home"
           onClick={() => setOpen(false)}
         >
-          DB<span>.</span>
+          <span className="initials" aria-hidden="true">
+            <i>D</i>
+            <b>B</b>
+          </span>
+          <Sun />
         </a>
         <button
           id="menu-trigger"

@@ -1,11 +1,12 @@
+import { useState } from "react";
 import { Heading } from "@/components/motion";
-import { FiArrowUpRight, FiPlus } from "react-icons/fi";
+import { FiArrowUpRight, FiArrowRight } from "react-icons/fi";
 
 const projects = [
   {
     title: "Urban Heat Islands",
     detail:
-      "For the 2025 EY Data Science Challenge, a teammate and I used GeoPandas to map temperature patterns across neighborhoods. We cleaned the location data, engineered features, and tuned a model to identify areas at higher risk of extreme heat.",
+      "For the 2025 EY Data Science Challenge, a teammate and I used GeoPandas to map temperature patterns across New York City neighborhoods. We cleaned the location data, engineered features, and tuned a model to identify areas at higher risk of extreme heat.",
     tags: ["Python", "GeoPandas", "scikit-learn"],
   },
   {
@@ -39,49 +40,74 @@ const projects = [
 ];
 
 export default function Projects() {
+  const [selected, select] = useState(0);
   return (
-    <section className="section wrap split" id="projects" aria-labelledby="projects-title">
-      <div className="section-intro">
-        <Heading id="projects-title">Projects</Heading>
-        <a
-          className="text-link"
-          href="https://github.com/db627"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          More on GitHub <FiArrowUpRight />
-        </a>
-      </div>
-      <div className="work">
-        {projects.map((project, index) => (
-          <details key={project.title} open={index === 0}>
-            <summary>
-              <span className="number">0{index + 1}</span>
-              <h3>{project.title}</h3>
-              <FiPlus />
-            </summary>
-            <div className="project-description">
-              <p>{project.detail}</p>
-              <div className="technologies">
-                {project.tags.map((tag, i) => (
-                  <span key={tag} style={{ "--i": i }}>
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              {project.link && (
-                <a
-                  className="text-link"
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
+    <section className="section" id="projects" aria-labelledby="projects-title">
+      <div className="wrap">
+        <div className="projects-heading">
+          <Heading id="projects-title">Projects</Heading>
+          <a
+            className="text-link"
+            href="https://github.com/db627"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            More on GitHub <FiArrowUpRight />
+          </a>
+        </div>
+        <div className="work">
+          {projects.map(({ title, detail, tags, link, action }, index) => (
+            <article key={title}>
+              <h3>
+                <button
+                  aria-expanded={selected === index}
+                  aria-disabled={selected === index}
+                  aria-controls={`project-${index}`}
+                  onClick={(event) => {
+                    if (selected === index) return;
+                    select(index);
+                    // Collapsing an earlier entry can move this one under the sticky header.
+                    const button = event.currentTarget;
+                    requestAnimationFrame(() => {
+                      if (
+                        button.getBoundingClientRect().top <
+                        document.querySelector("header").offsetHeight
+                      ) {
+                        button.scrollIntoView({ block: "start" });
+                      }
+                    });
+                  }}
                 >
-                  {project.action} <FiArrowUpRight />
-                </a>
-              )}
-            </div>
-          </details>
-        ))}
+                  <span className="number">0{index + 1}</span>
+                  <span>{title}</span>
+                  <FiArrowRight aria-hidden />
+                </button>
+              </h3>
+              <div
+                className="project-description"
+                id={`project-${index}`}
+                hidden={selected !== index}
+              >
+                <div className="folio" aria-hidden="true">
+                  0{index + 1}
+                </div>
+                <p>{detail}</p>
+                <div className="technologies">
+                  {tags.map((tag, i) => (
+                    <span key={tag} style={{ "--i": i }}>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                {link && (
+                  <a className="text-link" href={link} target="_blank" rel="noopener noreferrer">
+                    {action} <FiArrowUpRight />
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

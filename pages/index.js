@@ -10,31 +10,29 @@ import Projects from "@/components/projects";
 import Experience from "@/components/experience";
 
 function About() {
+  const intro = "At Merola Tile, I counted inventory. A year later, I was writing software there.";
   return (
-    <section className="section wrap split" id="about">
-      <div className="section-intro">
-        <Heading>About me</Heading>
-      </div>
+    <section className="section wrap" id="about">
+      <Heading>About me</Heading>
       <div className="bio">
-        <p>
-          I’m Dennis, a Senior Software Analyst at the Depository Trust & Clearing Corporation in
-          New Jersey.
+        <p className="story">
+          {intro.split(" ").map((word, index) => (
+            <span key={index} style={{ "--i": index }}>
+              {word}{" "}
+            </span>
+          ))}
         </p>
-        <p>
-          I studied Computing and Business at{" "}
-          <span className="school">
-            NJIT
-            <svg aria-hidden="true" viewBox="0 0 80 12" preserveAspectRatio="none">
-              <path d="M2 9 Q36 0 78 5" />
-            </svg>
-          </span>
-          . I like getting to know the people who use my software, whether they’re checking a
-          purchase order on a warehouse floor or looking up records in a medical lab.
-        </p>
-        <p>
-          For the EY Data Science Challenge, a teammate and I used Python to explore how heat varies
-          from one New York City neighborhood to the next.
-        </p>
+        <div className="bio-details">
+          <p>
+            I built a tool to help the team check purchase orders. I like working closely with the
+            people who use my software, whether they’re on a warehouse floor or looking up records
+            in a medical lab.
+          </p>
+          <p>
+            I studied Computing and Business at NJIT. Today, I’m a Senior Software Analyst at the
+            Depository Trust & Clearing Corporation in New Jersey.
+          </p>
+        </div>
       </div>
     </section>
   );
@@ -53,6 +51,7 @@ function Contact() {
   }
   return (
     <footer id="contact">
+      <div className="film" aria-hidden="true" />
       <div className="wrap">
         <Heading>Get in touch</Heading>
         <div className="email">
@@ -88,7 +87,7 @@ export default function Home() {
       }
     });
     document
-      .querySelectorAll(".company, .section-intro, .work details, .bio p, footer h2")
+      .querySelectorAll(".company, .section-intro, .work article, .bio p, footer h2")
       .forEach((element) => observer.observe(element));
     return () => observer.disconnect();
   }, []);

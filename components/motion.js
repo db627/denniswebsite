@@ -1,5 +1,21 @@
 import { useEffect, useRef } from "react";
 
+export function Sun() {
+  return (
+    <svg className="sun" viewBox="-20 -20 40 40" fill="none" aria-hidden="true">
+      {Array.from({ length: 18 }, (_, i) => (
+        <path
+          key={i}
+          d="M0 -19.5V-5"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          transform={`rotate(${i * 20})`}
+        />
+      ))}
+    </svg>
+  );
+}
+
 // Keep the entire text accessible while the individual glyphs move.
 export function Letters({ children }) {
   return (
@@ -28,7 +44,7 @@ export function Heading({ children, id }) {
   }, []);
   return (
     <h2 id={id} ref={ref} aria-label={children} className="kinetic">
-      <Letters>{children + "."}</Letters>
+      <Letters>{children}</Letters>
     </h2>
   );
 }
@@ -42,13 +58,7 @@ export function Skills() {
         {skills.map((skill) => (
           <span key={skill}>
             {skill}
-            <svg viewBox="0 0 32 32" aria-hidden="true">
-              <path
-                d="M16 0v32M0 16h32M5 5l22 22M5 27 27 5"
-                stroke="currentColor"
-                strokeWidth="4"
-              />
-            </svg>
+            <Sun />
           </span>
         ))}
       </div>

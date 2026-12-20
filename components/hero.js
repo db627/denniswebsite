@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Letters } from "./motion";
+import { useMonogram } from "./monogram";
 import { FiArrowDown, FiArrowUpRight, FiMail } from "react-icons/fi";
-import { FaGithub, FaLinkedin } from "react-icons/fa6";
 
 export const email = "dennisboguslavskiy@gmail.com";
 export const resume = "/dennis-boguslavskiy.pdf";
@@ -15,7 +14,7 @@ export function Socials({ showResume = false }) {
         rel="noopener noreferrer"
         aria-label="LinkedIn"
       >
-        <FaLinkedin />
+        LinkedIn <FiArrowUpRight />
       </a>
       <a
         href="https://github.com/db627"
@@ -23,7 +22,7 @@ export function Socials({ showResume = false }) {
         rel="noopener noreferrer"
         aria-label="GitHub"
       >
-        <FaGithub />
+        GitHub <FiArrowUpRight />
       </a>
       {showResume ? (
         <a className="text-link" href={resume} target="_blank" rel="noopener noreferrer">
@@ -31,7 +30,7 @@ export function Socials({ showResume = false }) {
         </a>
       ) : (
         <a href={"mailto:" + email} aria-label="Email Dennis">
-          <FiMail />
+          Email <FiMail />
         </a>
       )}
     </div>
@@ -53,7 +52,19 @@ function Clock() {
   }, []);
   return (
     <div className="location">
-      <i aria-hidden="true" /> New Jersey, USA
+      <svg
+        className="globe"
+        viewBox="0 0 26 26"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        fill="none"
+        aria-hidden="true"
+      >
+        <circle cx="13" cy="13" r="11.5" />
+        <path d="M1.5 13h23M3.5 6.5q9.5 3 19 0M3.5 19.5q9.5-3 19 0" />
+        <ellipse cx="13" cy="13" rx="5.5" ry="11.5" />
+      </svg>
+      New Jersey, USA
       {time && <span>{time}</span>}
     </div>
   );
@@ -107,59 +118,27 @@ function Sound() {
 
 function Name() {
   const name = useRef(null);
-  useEffect(() => {
-    const heading = name.current;
-    const letters = Array.from(heading.querySelectorAll(".letters > span"));
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    let frame;
-    function wave(event) {
-      if (reduced.matches) return;
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        // Measure the untransformed slots first, so the type never chases its own motion.
-        const radius = heading.offsetWidth * 0.145;
-        const weights = letters.map((letter) => {
-          const row = letter.parentElement.getBoundingClientRect();
-          const dx = row.left + letter.offsetLeft + letter.offsetWidth / 2 - event.clientX;
-          const dy = row.top + row.height / 2 - event.clientY;
-          return Math.max(0, 1 - Math.hypot(dx, dy) / radius);
-        });
-        letters.forEach((letter, i) => letter.style.setProperty("--wave", weights[i].toFixed(3)));
-      });
-    }
-    function reset() {
-      cancelAnimationFrame(frame);
-      letters.forEach((letter) => letter.style.removeProperty("--wave"));
-    }
-    heading.addEventListener("pointermove", wave);
-    heading.addEventListener("pointerdown", wave);
-    heading.addEventListener("pointerleave", reset);
-    heading.addEventListener("pointercancel", reset);
-    return () => {
-      reset();
-      heading.removeEventListener("pointermove", wave);
-      heading.removeEventListener("pointerdown", wave);
-      heading.removeEventListener("pointerleave", reset);
-      heading.removeEventListener("pointercancel", reset);
-    };
-  }, []);
+  useMonogram(name);
   return (
     <h1 ref={name} id="name" aria-label="Dennis Boguslavskiy">
-      <span className="name-line">
-        <Letters>Dennis</Letters>
-      </span>
-      <span className="name-line">
-        <Letters>Boguslavskiy.</Letters>
-      </span>
+      {["Dennis", "Boguslavskiy"].map((line) => (
+        <span className="name-line" key={line} aria-hidden="true">
+          {Array.from(line).map((char, index) => (
+            <span className="glyph" key={index} style={{ "--i": index }}>
+              <span>{char}</span>
+            </span>
+          ))}
+        </span>
+      ))}
     </h1>
   );
 }
 
 export default function Hero() {
   return (
-    <section id="hero" className="wrap" aria-labelledby="name">
+    <section id="hero" aria-labelledby="name">
+      <div className="film" aria-hidden="true" />
       <div className="opening">
-        <Clock />
         <Name />
         <div className="byline">
           <p className="role">
@@ -168,12 +147,13 @@ export default function Hero() {
           <Socials showResume />
         </div>
       </div>
-      <div className="hero-base">
+      <div className="hero-base wrap">
+        <Clock />
         <a className="scroll" href="#experience">
+          Scroll to explore
           <span>
             <FiArrowDown />
-          </span>{" "}
-          Scroll to explore
+          </span>
         </a>
         <Sound />
       </div>
