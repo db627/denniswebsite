@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Head from "next/head";
-import Image from "next/image";
+
 import { FiArrowUp, FiArrowUpRight, FiCheck, FiCopy } from "react-icons/fi";
 import Navigation from "@/components/navigation";
 import Hero, { email, Socials } from "@/components/hero";
@@ -11,23 +11,25 @@ import Experience from "@/components/experience";
 function About() {
   return (
     <section className="section wrap split" id="about">
-      <h2>
-        About me<span>.</span>
-      </h2>
+      <div className="section-intro">
+        <h2>
+          About me<span>.</span>
+        </h2>
+      </div>
       <div className="bio">
-        <Image alt="Dennis Boguslavskiy" src="/dennis.png" width={176} height={208} />
-        <div>
-          <p>
-            I’m Dennis, a software engineer based in New Jersey. My background in Computing and
-            Business at NJIT shapes how I approach software. I like to start by seeing how people
-            actually get their work done.
-          </p>
-          <p>
-            That’s led me to build tools for lab staff, warehouse teams, and consignment shops. I
-            work mostly with Java, Python, and JavaScript, and I enjoy exploring new questions with
-            data.
-          </p>
-        </div>
+        <p>
+          I’m Dennis, a Senior Software Analyst at the Depository Trust & Clearing Corporation in
+          New Jersey.
+        </p>
+        <p>
+          I studied Computing and Business at NJIT. I like getting to know the people who use my
+          software, whether they’re checking a purchase order on a warehouse floor or looking up
+          records in a medical lab.
+        </p>
+        <p>
+          For the EY Data Science Challenge, a teammate and I used Python to explore how heat varies
+          from one New York City neighborhood to the next.
+        </p>
       </div>
     </section>
   );
@@ -73,12 +75,23 @@ function Contact() {
 }
 
 export default function Home() {
-  const site = process.env.NEXT_PUBLIC_VERCEL_URL
-    ? `https://${process.env.NEXT_PUBLIC_VERCEL_URL}`
-    : "https://www.dennisboguslavskiy.com";
-  const title = "Dennis Boguslavskiy — Software Engineer";
+  useEffect(() => {
+    if (CSS.supports("animation-timeline: view()") || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("revealed");
+        observer.unobserve(entry.target);
+      }
+    });
+    document
+      .querySelectorAll(".company, .section-intro, .work details, .bio p, footer h2")
+      .forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+  const title = "Dennis Boguslavskiy — Senior Software Analyst";
   const description =
-    "Software engineer in New Jersey. Explore my work in full-stack development, automation, and machine learning.";
+    "Senior Software Analyst at DTCC in New Jersey. Explore my work in full-stack development, automation, and machine learning.";
   return (
     <>
       <Head>
@@ -86,13 +99,12 @@ export default function Home() {
         <meta name="description" content={description} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
-        <meta property="og:image" content={site + "/skyline.webp"} />
       </Head>
       <Navigation home />
       <main>
         <Hero />
-        <Projects />
         <Experience />
+        <Projects />
         <About />
       </main>
       <Contact />

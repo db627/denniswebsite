@@ -16,7 +16,7 @@ export default function Resume() {
           <h1>
             Dennis Boguslavskiy<span>.</span>
           </h1>
-          <p>Software engineer · New Jersey, USA</p>
+          <p>Senior Software Analyst at DTCC · New Jersey, USA</p>
           <p>New Jersey Institute of Technology · B.S. in Computing and Business</p>
           <div className="actions">
             <a className="button primary" href={resume} download>

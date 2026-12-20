@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
-import Image from "next/image";
+
 import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
 
 const sections = [
-  ["hero", "Home"],
-  ["projects", "Projects"],
   ["experience", "Experience"],
+  ["projects", "Projects"],
   ["about", "About"],
 ];
 
@@ -58,7 +57,7 @@ export default function Navigation({ home = false }) {
           aria-label="Dennis Boguslavskiy home"
           onClick={() => setOpen(false)}
         >
-          <Image src="/db.svg" alt="" width={45} height={27} />
+          DB<span>.</span>
         </a>
         <button
           id="menu-trigger"

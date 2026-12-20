@@ -7,7 +7,7 @@ export default function App({ Component, pageProps }) {
   return (
     <>
       <Head>
-        <meta name="theme-color" content="#06071a" />
+        <meta name="theme-color" content="#f8f9fa" />
         <link rel="icon" href="/db.svg" />
       </Head>
       <Component {...pageProps} />

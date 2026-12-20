@@ -1,22 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import Scene from "./scene";
-import { FiArrowDown, FiDownload, FiMail, FiMapPin } from "react-icons/fi";
+import Ribbon from "./ribbon";
+import { FiArrowDown, FiArrowUpRight, FiMail } from "react-icons/fi";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 
 export const email = "dennisboguslavskiy@gmail.com";
-export const resume = "/dennisboguslavskiyresume.pdf";
+export const resume = "/dennis-boguslavskiy.pdf";
 
-export function Socials() {
+export function Socials({ showResume = false }) {
   return (
     <div className="socials">
-      <a
-        href="https://github.com/db627"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="GitHub"
-      >
-        <FaGithub />
-      </a>
       <a
         href="https://www.linkedin.com/in/dennis-boguslavskiy/"
         target="_blank"
@@ -25,9 +17,23 @@ export function Socials() {
       >
         <FaLinkedin />
       </a>
-      <a href={"mailto:" + email} aria-label="Email Dennis">
-        <FiMail />
+      <a
+        href="https://github.com/db627"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub"
+      >
+        <FaGithub />
       </a>
+      {showResume ? (
+        <a className="text-link" href={resume} target="_blank" rel="noopener noreferrer">
+          Résumé <FiArrowUpRight />
+        </a>
+      ) : (
+        <a href={"mailto:" + email} aria-label="Email Dennis">
+          <FiMail />
+        </a>
+      )}
     </div>
   );
 }
@@ -42,12 +48,12 @@ function Clock() {
     });
     const update = () => setTime(format.format(new Date()));
     update();
-    const timer = setInterval(update, 1000);
+    const timer = setInterval(update, 5000);
     return () => clearInterval(timer);
   }, []);
   return (
     <div className="location">
-      <FiMapPin /> New Jersey, USA
+      <i aria-hidden="true" /> New Jersey, USA
       {time && <span>{time}</span>}
     </div>
   );
@@ -101,45 +107,35 @@ function Sound() {
 
 export default function Hero() {
   return (
-    <section id="hero" aria-labelledby="name">
-      <Scene />
-      <div className="wrap hero-inner">
+    <section id="hero" className="wrap" aria-labelledby="name">
+      <div className="opening">
         <div className="intro">
-          <div className="greeting">
-            <span aria-hidden="true">👋</span> Hey, I’m
-          </div>
-          <h1 id="name">
-            Dennis
-            <br />
-            Boguslavskiy<span>.</span>
+          <Clock />
+          <h1 id="name" aria-label="Dennis Boguslavskiy">
+            <span className="name-line">
+              <span>Dennis</span>
+            </span>
+            <span className="name-line">
+              <span>
+                Boguslavskiy<b>.</b>
+              </span>
+            </span>
           </h1>
           <p className="role">
-            Software Engineer
-            <span className="cursor" aria-hidden="true" />
+            Senior Software Analyst at <a href="#experience">DTCC</a>
           </p>
-          <p className="summary">
-            I build full-stack web apps and machine learning tools, from stock trackers to urban
-            heat maps.
-          </p>
-          <div className="actions">
-            <a className="button primary" href="#projects">
-              View projects <FiArrowDown />
-            </a>
-            <a className="download" href={resume} download>
-              Resume <FiDownload />
-            </a>
-          </div>
-          <Socials />
+          <Socials showResume />
         </div>
-        <div className="scene-footer">
-          <Clock />
-          <a href="#projects" className="scroll" aria-label="Scroll to projects">
-            <svg viewBox="0 0 18 16" width="18" height="16" fill="currentColor" aria-hidden="true">
-              <path d="M0 0h3v2h4v2h4V2h4V0h3v3h-3v2h-4v2H7V5H3V3H0zM0 8h3v2h4v2h4v-2h4V8h3v3h-3v2h-4v2H7v-2H3v-2H0z" />
-            </svg>
-          </a>
-          <Sound />
-        </div>
+        <Ribbon />
+      </div>
+      <div className="hero-base">
+        <a className="scroll" href="#experience">
+          <span>
+            <FiArrowDown />
+          </span>{" "}
+          Scroll to explore
+        </a>
+        <Sound />
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 # Dennis Boguslavskiy
 
-Personal portfolio built with the Next.js Pages Router, React, and CSS. The skyline, project illustrations, fonts, and opt-in soundtrack are served locally.
+A portfolio built with the Next.js Pages Router, React, CSS scroll animations, and a procedural canvas ribbon. No image or animation service is needed at runtime.
 
 ## Development
 
@@ -10,10 +10,10 @@ For a production check, run `npm run lint`, `npm run build`, and `npm start`.
 
 ## Content
 
-- Edit the intro, social links, and PDF path in `components/hero.js`.
-- Update the projects in `components/projects.js` and the job history in `components/experience.js`.
+- Edit the current role, social links, and résumé path in `components/hero.js`. Keep the heading on `pages/resume.js` and metadata in `pages/index.js` consistent.
+- Update work history in `components/experience.js` and the project index in `components/projects.js`.
 - The bio and contact section live in `pages/index.js`.
-- Replace `public/dennisboguslavskiyresume.pdf` to update the downloadable résumé.
+- The current PDF is `public/dennis-boguslavskiy.pdf`. The older PDF remains available at its original URL.
 - The secondary routes are `/resume`, `/privacy_page`, and `/blog`.
 
-The portfolio requires no external database or API configuration. Vercel builds preview deployments from feature branches.
+The ribbon in `components/ribbon.js` responds to pointer movement and scroll position. It pauses offscreen and renders a still frame when reduced motion is requested. Audio is opt-in. Vercel builds preview deployments from feature branches.

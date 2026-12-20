@@ -1,55 +1,91 @@
-import { FiPlus } from "react-icons/fi";
+import { FiArrowUpRight } from "react-icons/fi";
+import { resume } from "./hero";
 
 const jobs = [
   {
     company: "DTCC",
-    title: "Software Engineer Intern · College Hire Program",
-    dates: "May 2025 – Present",
-    details:
-      "At the Depository Trust & Clearing Corporation, I built Angular interfaces and Spring Boot APIs for internal automation tools. I also added endpoint tracking so teams could check the status of applications in one place.",
+    roles: [
+      {
+        title: "Senior Software Analyst",
+        dates: "Dec 2025 – Present",
+        current: true,
+      },
+      {
+        title: "Software Developer, College Hire Program",
+        dates: "May – Dec 2025",
+        details:
+          "I built Angular interfaces and Spring Boot APIs for internal automation tools. I added endpoint tracking so teams could monitor the status of multiple applications in one place.",
+      },
+    ],
   },
   {
     company: "Merola Tile",
-    title: "IT Intern",
-    dates: "Jun 2024 – Jan 2025",
-    details:
-      "I built a Flask app for purchase order quality checks and set up a MySQL inventory system to track more than 500 pieces of IT equipment. I also analyzed quarterly performance trends in Excel.",
+    roles: [
+      {
+        title: "Information Technology Intern",
+        dates: "Oct 2024 – Jan 2025",
+        details:
+          "I set up a Linux and MySQL system to track more than 500 IT assets and helped staff resolve hardware and software issues.",
+      },
+      {
+        title: "Information Technology Intern",
+        dates: "Jun – Aug 2024",
+        details:
+          "I built a Flask app for quality checks on purchase orders and analyzed quarterly performance trends in Excel.",
+      },
+    ],
   },
   {
     company: "Premier Medical Lab",
-    title: "Python Developer Intern",
-    dates: "Sep 2023 – Nov 2023",
-    details:
-      "I built a Python desktop app that let lab staff run MySQL queries and export results to Excel. I added error handling to help users recover when a query failed.",
+    roles: [
+      {
+        title: "Python Developer",
+        dates: "Sep – Nov 2023",
+        details:
+          "I built a Python desktop app that let lab staff query MySQL records and export their results directly to Excel.",
+      },
+    ],
   },
   {
     company: "Merola Tile",
-    title: "Inventory Control Intern",
-    dates: "Jul 2023 – Aug 2023",
-    details:
-      "I managed daily inventory counts and compared warehouse records with item logs to find and correct discrepancies using Excel and Sage 300.",
+    roles: [
+      {
+        title: "Inventory Control Intern",
+        dates: "Jul – Aug 2023",
+        details:
+          "I managed daily stock counts and used warehouse records and item logs to trace inventory discrepancies.",
+      },
+    ],
   },
 ];
 
 export default function Experience() {
   return (
     <section className="section wrap split" id="experience">
-      <h2>
-        Experience<span>.</span>
-      </h2>
-      <div>
-        {jobs.map((job, index) => (
-          <details key={job.title} open={index === 0}>
-            <summary>
-              <span className="job">
-                {job.company}
-                <small>{job.title}</small>
-              </span>
-              <span className="dates">{job.dates}</span>
-              <FiPlus />
-            </summary>
-            <p>{job.details}</p>
-          </details>
+      <div className="section-intro">
+        <h2>
+          Experience<span>.</span>
+        </h2>
+        <a className="text-link" href={resume} target="_blank" rel="noopener noreferrer">
+          View résumé <FiArrowUpRight />
+        </a>
+      </div>
+      <div className="history">
+        {jobs.map(({ company, roles }) => (
+          <article className="company" key={roles[0].dates}>
+            <h3>{company}</h3>
+            <ol>
+              {roles.map(({ title, dates, details, current }) => (
+                <li key={dates} className={current ? "current" : ""}>
+                  <div className="position">
+                    <h4>{title}</h4>
+                    <span className="dates">{dates}</span>
+                  </div>
+                  {details && <p>{details}</p>}
+                </li>
+              ))}
+            </ol>
+          </article>
         ))}
       </div>
     </section>
